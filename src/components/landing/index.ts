@@ -1,0 +1,10 @@
+export { default as HeroSection } from './HeroSection';
+export { default as SliderSection } from './SliderSection';
+export { default as PainPoint } from './PainPoint';
+export { default as TaxAdvantage } from './TaxAdvantage';
+export { default as Expertise } from './Expertise';
+export { default as Products } from './Products';
+export { default as HowWeWork } from './HowWeWork';
+export { default as Stats } from './Stats';
+export { default as ClientRetention } from './ClientRetention';
+export { default as TaxBanner } from './TaxBanner';

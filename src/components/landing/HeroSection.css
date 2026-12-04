@@ -1,0 +1,350 @@
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: #030303;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(3, 3, 3, 0.95) 0%,
+    rgba(3, 3, 3, 0.75) 40%,
+    rgba(3, 3, 3, 0.25) 75%,
+    rgba(3, 3, 3, 0.6) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  width: 90%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 120px 0 80px;
+}
+
+.hero-brand-top {
+  display: none;
+}
+
+.hero-brand-logo {
+  height: 28px;
+  width: auto;
+}
+
+.hero-brand-text {
+  font-size: 20px;
+  color: #e4e1ee;
+  letter-spacing: -0.5px;
+}
+
+.hero-brand-text strong {
+  font-weight: 700;
+}
+
+.hero-title {
+  font-size: clamp(40px, 4vw, 60px);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: #ffffff;
+  margin: 0 0 24px 0;
+  max-width: 650px;
+}
+
+.hero-title-mobile {
+  display: none;
+}
+
+.hero-title-desktop {
+  display: block;
+}
+
+.hero-description {
+  font-size: clamp(15px, 1.5vw, 18px);
+  color: #a0a0a0;
+  line-height: 1.6;
+  margin: 0 0 40px 0;
+  max-width: 650px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #a252ff, #7e30d1);
+  color: #ffffff;
+  padding: 16px 36px;
+  border-radius: 32px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(162, 82, 255, 0.4);
+  transition: box-shadow 0.2s ease;
+  text-decoration: none;
+}
+
+.hero-btn-primary:hover {
+  box-shadow: 0 6px 24px rgba(162, 82, 255, 0.6);
+}
+
+.hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #ffffff;
+  padding: 16px 36px;
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  text-decoration: none;
+}
+
+.hero-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.floating-labels-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.floating-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.label-content {
+  display: inline-flex;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #a0a0a0;
+  backdrop-filter: blur(4px);
+}
+
+.software-label {
+  top: 24%;
+  right: clamp(10%, 25vw, 36%);
+}
+
+.ai-label {
+  top: 20%;
+  right: clamp(2%, 10vw, 12%);
+}
+
+.digital-label {
+  bottom: 24%;
+  right: clamp(2%, 5vw, 8%);
+}
+
+@media (max-width: 1200px) {
+  .floating-labels-container {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: 52px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    min-height: auto;
+  }
+
+  .hero-bg {
+    object-position: 70% center;
+    opacity: 0.55;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(3, 3, 3, 0.85) 0%,
+      rgba(3, 3, 3, 0.6) 35%,
+      rgba(3, 3, 3, 0.85) 75%,
+      rgba(3, 3, 3, 1) 100%
+    );
+  }
+
+  .hero-content {
+    padding: 100px 0 60px;
+  }
+
+  .hero-title {
+    font-size: 38px;
+    line-height: 1.1;
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    width: 100%;
+    padding: 14px 24px;
+  }
+}
+
+/* ─── PHONE LAYOUT (320–480px) ─── */
+@media (max-width: 480px) {
+  .hero-section {
+    min-height: auto;
+    height: auto;
+    align-items: flex-start;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .hero-bg {
+    object-position: center center;
+    opacity: 0.6;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(3, 3, 3, 0.85) 0%,
+      rgba(3, 3, 3, 0.5) 50%,
+      rgba(3, 3, 3, 0.85) 100%
+    );
+  }
+
+  .hero-content {
+    padding: 150px 20px 90px;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .hero-brand-top {
+    padding-top: 80px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .hero-brand-logo {
+    height: 24px;
+  }
+
+  .hero-brand-text {
+    font-size: 18px;
+  }
+
+  .hero-title {
+    padding-bottom: 20px;
+    padding-top: 10px;
+    font-size: 40px;
+    font-weight: 450;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    margin: 0 0 32px 0;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero-title-desktop {
+    display: none;
+  }
+
+  .hero-title-mobile {
+    display: block;
+    min-height: 150px; /* Pre-allocates space for 3 lines of wrapped text */
+  }
+
+  .hero-description {
+    display: none;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 46px;
+    width: 100%;
+    max-width: 320px;
+    align-items: stretch;
+  }
+
+  .hero-btn-primary {
+    padding-top: 20px;
+    padding: 14px 24px;
+    font-size: 15px;
+    border-radius: 32px;
+    min-height: 52px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-btn-secondary {
+    padding: 14px 24px;
+    font-size: 15px;
+    border-radius: 32px;
+    border-width: 1px;
+    min-height: 52px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .floating-labels-container {
+    display: none;
+  }
+}

@@ -1,0 +1,99 @@
+.sidenav-container {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  /* transform is handled by framer-motion x: '-50%' */
+  height: 64px;
+  border-radius: 32px;
+  z-index: 50;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: rgba(13, 13, 21, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(168, 85, 247, 0.15);
+  padding: 12px;
+  width: auto;
+  min-width: max-content;
+  /* Ensure it expands fully based on content */
+}
+
+.sidenav-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 100%;
+}
+
+.sidenav-links {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-radius: 20px;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  background: transparent;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #dab8ff;
+}
+
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+}
+
+.nav-label {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sidenav-logo {
+  display: flex;
+  align-items: center;
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  height: 32px;
+  padding-right: 10px;
+}
+
+.sidenav-logo img {
+  height: 22px;
+  width: auto;
+  opacity: 0.8;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.sidenav-logo:hover img {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .sidenav-container {
+    bottom: 20px;
+    height: 56px;
+    padding: 0 8px;
+  }
+
+  .nav-item {
+    padding: 8px;
+  }
+}

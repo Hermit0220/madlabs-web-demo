@@ -1,0 +1,74 @@
+.pain-point-section {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-color, #030303);
+  padding: 6rem 2rem;
+  box-sizing: border-box;
+}
+
+.pain-point-content {
+  max-width: 900px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.pain-point-heading {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.pain-point-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pain-point-paragraphs p {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .pain-point-section {
+    padding: 5rem 1.5rem;
+    min-height: auto;
+  }
+
+  .pain-point-content {
+    gap: 2rem;
+  }
+
+  .pain-point-heading {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  .pain-point-paragraphs p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pain-point-heading {
+    font-size: 1.5rem !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+    color: #ffffff !important;
+  }
+
+  .pain-point-paragraphs p:last-child {
+    display: none !important;
+  }
+}

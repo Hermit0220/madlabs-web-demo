@@ -1,0 +1,367 @@
+.tax-advantage-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-color, #030303);
+  padding: 8rem 2rem 6rem 2rem;
+  gap: 4rem;
+  box-sizing: border-box;
+}
+
+.tax-header {
+  max-width: 1000px;
+  text-align: center;
+}
+
+.tax-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 1.5rem 0;
+  line-height: 1.25;
+}
+
+.tax-subtitle {
+  padding-top: 20px;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.tax-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1200px;
+  width: 100%;
+  gap: 1.5rem;
+}
+
+.tax-card {
+  background-color: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.tax-icon {
+  color: #a855f7;
+  transition: stroke 0.3s ease;
+}
+
+.tax-card:hover {
+  background-color: #1a1a1a;
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+.tax-card:hover .tax-icon {
+  stroke: #d8b4fe;
+}
+
+.tax-card-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.tax-action-btn {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.tax-action-btn:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+@media (min-width: 481px) and (max-width: 1024px) {
+  .tax-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .tax-advantage-section {
+    padding: 4.5rem 1.5rem;
+    gap: 2.5rem;
+    min-height: auto;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .tax-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .tax-card {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tax-advantage-section {
+    min-height: auto !important;
+    padding: 4rem 0 !important;
+    gap: 2.5rem !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    overflow: hidden !important;
+    width: 100% !important;
+  }
+
+  .tax-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+    padding: 0 1.25rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .tax-title {
+    width: 100% !important;
+    font-size: 2rem !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    text-align: center !important;
+    letter-spacing: -0.02em !important;
+    color: #ffffff !important;
+    font-family: inherit !important;
+  }
+
+  .tax-subtitle {
+    display: none !important;
+  }
+
+  /* ── Carousel track ── */
+  .tax-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 0.875rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0.5rem 1.25rem 0.5rem !important;
+    overflow-x: scroll !important;
+    overflow-y: visible !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .tax-grid::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* ── Individual snap card ── */
+  .tax-card {
+    flex: 0 0 170px !important;
+    width: 170px !important;
+    min-width: 170px !important;
+    height: 200px !important;
+    min-height: 200px !important;
+    border-radius: 20px !important;
+    padding: 1.25rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-end !important;
+    gap: 0.625rem !important;
+    position: relative !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+    cursor: default !important;
+    scroll-snap-align: center !important;
+    box-sizing: border-box !important;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease !important;
+  }
+
+  /* Gradient backgrounds per card — injected via data-card-index */
+  .tax-card[data-card-index='0'] {
+    background: linear-gradient(145deg, #0a1a0f 0%, #0d1f10 40%, #081208 100%) !important;
+  }
+
+  .tax-card[data-card-index='0']::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: radial-gradient(
+      ellipse at 20% 80%,
+      rgba(34, 197, 94, 0.22) 0%,
+      transparent 65%
+    ) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+
+  .tax-card[data-card-index='1'] {
+    background: linear-gradient(145deg, #0a0f1a 0%, #0d1220 40%, #080b14 100%) !important;
+  }
+
+  .tax-card[data-card-index='1']::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: radial-gradient(
+      ellipse at 20% 80%,
+      rgba(59, 130, 246, 0.22) 0%,
+      transparent 65%
+    ) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+
+  .tax-card[data-card-index='2'] {
+    background: linear-gradient(145deg, #1a100a 0%, #1f1208 40%, #120c06 100%) !important;
+  }
+
+  .tax-card[data-card-index='2']::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: radial-gradient(
+      ellipse at 20% 80%,
+      rgba(251, 146, 60, 0.22) 0%,
+      transparent 65%
+    ) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+
+  .tax-card[data-card-index='3'] {
+    background: linear-gradient(145deg, #110a1a 0%, #160d20 40%, #0d0812 100%) !important;
+  }
+
+  .tax-card[data-card-index='3']::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: radial-gradient(
+      ellipse at 20% 80%,
+      rgba(168, 85, 247, 0.25) 0%,
+      transparent 65%
+    ) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+
+  .tax-icon {
+    position: relative !important;
+    z-index: 1 !important;
+    width: 28px !important;
+    height: 28px !important;
+    color: inherit !important;
+    flex-shrink: 0 !important;
+  }
+
+  .tax-card[data-card-index='0'] .tax-icon {
+    color: #4ade80 !important;
+  }
+
+  .tax-card[data-card-index='1'] .tax-icon {
+    color: #60a5fa !important;
+  }
+
+  .tax-card[data-card-index='2'] .tax-icon {
+    color: #fb923c !important;
+  }
+
+  .tax-card[data-card-index='3'] .tax-icon {
+    color: #c084fc !important;
+  }
+
+  .tax-icon svg {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .tax-card-title {
+    position: relative !important;
+    z-index: 1 !important;
+    font-size: 0.78rem !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.05em !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    text-align: left !important;
+    margin: 0 !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    width: 100% !important;
+  }
+
+  /* ── Dot indicators (rendered via JS wrapper) ── */
+  .tax-carousel-dots {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 0 1.25rem !important;
+    margin-top: 0.25rem !important;
+  }
+
+  .tax-carousel-dot {
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    transition:
+      background 0.3s ease,
+      transform 0.3s ease !important;
+    cursor: pointer !important;
+  }
+
+  .tax-carousel-dot.active {
+    background: rgba(168, 85, 247, 0.9) !important;
+    transform: scale(1.35) !important;
+  }
+
+  .tax-action-btn {
+    margin: 0 auto !important;
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+    padding: 0.875rem 2rem !important;
+    border-radius: 30px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+  }
+}

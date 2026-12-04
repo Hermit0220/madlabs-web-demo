@@ -1,0 +1,138 @@
+.slider-section {
+  padding: 80px 0;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.8));
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+}
+
+.slider-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.slider-container::before,
+.slider-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 150px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.slider-container::before {
+  left: 0;
+  background: linear-gradient(to right, #030303 0%, transparent 100%);
+}
+
+.slider-container::after {
+  right: 0;
+  background: linear-gradient(to left, #030303 0%, transparent 100%);
+}
+
+.slider-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: slide 20s linear infinite;
+  padding: 20px 0;
+  /* Space for hover effect */
+}
+
+.slider-track:hover {
+  animation-play-state: paused;
+}
+
+.stat-card {
+  position: relative;
+  width: 320px;
+  height: 140px;
+  background-color: rgba(20, 20, 24, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.stat-glow {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 80px;
+  border-radius: 50%;
+  filter: blur(30px);
+  z-index: 0;
+}
+
+.stat-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.stat-title {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.stat-subtitle {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 500;
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(calc(-50% - 12px));
+  }
+}
+
+@media (max-width: 768px) {
+  .slider-section {
+    padding: 40px 0;
+  }
+
+  .slider-container::before,
+  .slider-container::after {
+    width: 60px;
+  }
+
+  .stat-card {
+    width: 250px;
+    height: 115px;
+  }
+
+  .stat-title {
+    font-size: 32px;
+  }
+
+  .stat-subtitle {
+    font-size: 13px;
+  }
+}

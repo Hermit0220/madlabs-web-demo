@@ -1,0 +1,241 @@
+.client-retention-section {
+  min-height: 100vh;
+  background-color: var(--bg-color, #030303);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.polygon {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.top-right-poly {
+  top: 10%;
+  right: -50px;
+  width: 0;
+  height: 0;
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+  border-bottom: 220px solid rgba(80, 20, 120, 0.55);
+  filter: blur(1px);
+}
+
+.bottom-left-poly {
+  bottom: 5%;
+  left: -50px;
+  width: 0;
+  height: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-bottom: 180px solid rgba(60, 10, 100, 0.5);
+  transform: rotate(30deg);
+  filter: blur(2px);
+}
+
+.mid-left-poly {
+  top: 35%;
+  left: 5%;
+  width: 0;
+  height: 0;
+  border-left: 60px solid transparent;
+  border-right: 60px solid transparent;
+  border-bottom: 100px solid rgba(100, 30, 160, 0.3);
+}
+
+.client-retention-inner {
+  max-width: 1400px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+  z-index: 1;
+}
+
+.scroll-caret {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.heading-block {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.title {
+  font-size: clamp(1.5rem, 4.5vw, 3.4rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.line-1 {
+  color: #ffffff;
+}
+
+.divider {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, #711ec1, #a855f7);
+  border-radius: 2px;
+}
+
+.body-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  width: 100%;
+}
+
+.question-text {
+  font-size: clamp(1.3rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.white-text {
+  padding-top: 100px;
+  color: #ffffff;
+}
+
+.purple-text {
+  color: #a855f7;
+}
+
+.right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.icon-wrapper {
+  font-size: 2rem;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.card-text {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.bottom-tagline {
+  font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+  font-weight: 600;
+  text-align: center;
+  color: #ffffff;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .client-retention-section {
+    padding: 4.5rem 1.5rem;
+    min-height: auto;
+  }
+
+  .client-retention-inner {
+    gap: 2.5rem;
+  }
+
+  .title {
+    font-size: clamp(1.6rem, 5.5vw, 2.75rem);
+    white-space: normal;
+  }
+
+  .body-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .info-card {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .client-retention-section {
+    padding: 4rem 1.25rem !important;
+  }
+
+  .title {
+    font-size: 2rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    white-space: normal !important;
+  }
+
+  .divider {
+    width: 60px !important;
+    height: 4px !important;
+  }
+
+  .question-text {
+    font-size: 1.4rem !important;
+    line-height: 1.5 !important;
+    text-align: center !important;
+  }
+
+  .right-col {
+    gap: 1.25rem !important;
+  }
+
+  .info-card {
+    background: rgba(13, 13, 21, 0.7) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(16px) !important;
+    border-radius: 16px !important;
+    padding: 1.75rem 1.5rem !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 1.25rem !important;
+  }
+
+  .card-text {
+    font-size: 1rem !important;
+    line-height: 1.6 !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+  }
+
+  .icon-wrapper {
+    font-size: 2.25rem !important;
+    color: #a855f7 !important;
+  }
+
+  .bottom-tagline {
+    font-size: 1.25rem !important;
+    line-height: 1.4 !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    padding-top: 1rem !important;
+  }
+}

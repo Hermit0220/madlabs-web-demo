@@ -1,0 +1,57 @@
+.shiny-text {
+  display: inline-block;
+  color: var(--shiny-color, #b5b5b5);
+  background: linear-gradient(
+    var(--shiny-spread, 120deg),
+    var(--shiny-color, #b5b5b5) 0%,
+    var(--shiny-color, #b5b5b5) 35%,
+    var(--shiny-shine-color, #ffffff) 50%,
+    var(--shiny-color, #b5b5b5) 65%,
+    var(--shiny-color, #b5b5b5) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation-duration: var(--shiny-speed, 2s);
+  animation-delay: var(--shiny-delay, 0s);
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  animation-direction: var(--shiny-direction, normal);
+}
+
+.shiny-text.shine-left {
+  animation-name: shine-sweep-left;
+}
+
+.shiny-text.shine-right {
+  animation-name: shine-sweep-right;
+}
+
+.shiny-text.pause-on-hover:hover {
+  animation-play-state: paused;
+}
+
+.shiny-text.disabled {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+@keyframes shine-sweep-left {
+  0% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -150% 0;
+  }
+}
+
+@keyframes shine-sweep-right {
+  0% {
+    background-position: -150% 0;
+  }
+  100% {
+    background-position: 150% 0;
+  }
+}

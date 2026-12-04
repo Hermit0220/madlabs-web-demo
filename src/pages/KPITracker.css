@@ -1,0 +1,340 @@
+/* ============================================================
+   KPI Tracker Page — Dedicated Stylesheet
+   Accent palette: Teal / Cyan (#0ECFCF, #06b6d4, #0e7490)
+   ============================================================ */
+
+/* ---------- CSS custom properties for this page ---------- */
+:root {
+  --kpi-accent: #0ecfcf;
+  --kpi-accent-dim: rgba(14, 207, 207, 0.15);
+  --kpi-accent-glow: rgba(14, 207, 207, 0.25);
+  --kpi-bg: #020202;
+  --kpi-surface: #0a0f14;
+  --kpi-surface-2: #0f161d;
+  --kpi-border: rgba(14, 207, 207, 0.12);
+  --kpi-border-dim: rgba(255, 255, 255, 0.06);
+  --kpi-text: #e0f7f7;
+  --kpi-text-muted: #7ecece;
+}
+
+/* ---------- 0. Page container ---------- */
+.kpi-container {
+  background-color: var(--kpi-bg);
+  color: #fff;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   1. Hero Section
+   ============================================================ */
+.kpi-hero {
+  position: relative;
+  min-height: 120vh;
+  padding-top: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.kpi-hero-content {
+  margin-top: 100px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  max-width: 900px;
+  padding: 0 2rem;
+}
+
+.kpi-pill-badge {
+  color: var(--kpi-accent);
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  border: 1px solid var(--kpi-border);
+  background: var(--kpi-accent-dim);
+}
+
+.kpi-headline {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+  max-width: 860px;
+}
+
+.kpi-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 8rem;
+  margin-top: 2rem;
+}
+
+.kpi-btn-text {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.kpi-btn-text:hover {
+  opacity: 1;
+}
+
+.kpi-hero-video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  margin-top: clamp(2.5rem, 4vw, 4rem);
+  padding-inline: clamp(2rem, 4vw, 3.5rem);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}
+
+.kpi-video-placeholder {
+  margin-top: 0;
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background-color: var(--kpi-surface);
+  border-radius: 40px;
+  border: 1px solid var(--kpi-border);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.5),
+    0 0 100px var(--kpi-accent-glow);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   2. Wavy Icon Slider
+   ============================================================ */
+.kpi-icon-slider {
+  margin-top: clamp(4rem, 6vw, 6rem);
+  width: 100%;
+  padding: 4rem 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.kpi-icon-track {
+  display: flex;
+  width: max-content;
+  animation: kpiScrollLeft 30s linear infinite;
+}
+
+.kpi-icon-group {
+  display: flex;
+  gap: 3rem;
+  padding: 0 1.5rem;
+  align-items: center;
+}
+
+.kpi-icon-bubble {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: rgba(14, 207, 207, 0.04);
+  border: 1px solid rgba(14, 207, 207, 0.12);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition:
+    transform 0.3s,
+    background 0.3s,
+    border-color 0.3s;
+}
+
+.kpi-icon-bubble:hover {
+  transform: scale(1.1) translateY(-10px);
+  background: rgba(14, 207, 207, 0.1);
+  border-color: rgba(14, 207, 207, 0.3);
+}
+
+/* Wave offsets — same rhythm as HR page */
+.kpi-wave-0 {
+  transform: translateY(0px);
+}
+.kpi-wave-1 {
+  transform: translateY(-20px);
+}
+.kpi-wave-2 {
+  transform: translateY(-30px);
+}
+.kpi-wave-3 {
+  transform: translateY(-10px);
+}
+
+@keyframes kpiScrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ============================================================
+   3. Product Snapshot (Bento Grid)
+   ============================================================ */
+.kpi-snapshot {
+  padding: 8rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.kpi-section-title {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 4rem;
+  color: #fff;
+  text-align: center;
+}
+
+.kpi-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.kpi-bento-card {
+  position: relative;
+  background: rgba(14, 207, 207, 0.02);
+  border-radius: 12px;
+  padding: 2.5rem;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  border: 1px solid var(--kpi-border-dim);
+  transition: border-color 0.3s;
+}
+
+.kpi-bento-card:hover {
+  border-color: rgba(14, 207, 207, 0.2);
+}
+
+.kpi-neon-wrapper {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.kpi-bento-card:hover .kpi-neon-wrapper {
+  opacity: 1;
+}
+
+.kpi-bento-card.wide {
+  grid-column: 1 / -1;
+}
+
+.kpi-bento-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.kpi-bento-content h3 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem 0;
+  color: #fff;
+}
+
+.kpi-bento-content p {
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 900px) {
+  .kpi-bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .kpi-hero {
+    min-height: auto;
+    padding-top: 80px; /* Reduced from 150px */
+  }
+
+  .kpi-hero-content {
+    margin-top: 70px; /* Matched from HR */
+    padding: 0 50px; /* Comfortable mobile padding */
+    width: 100%;
+    box-sizing: border-box;
+    gap: 1.5rem; /* ~24px gap */
+  }
+
+  .kpi-pill-badge {
+    font-size: 13px;
+    letter-spacing: normal;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .kpi-headline {
+    font-size: clamp(30px, 8vw, 40px); /* Mobile responsive font size */
+    line-height: 1.2;
+    padding: 0;
+  }
+
+  .kpi-cta-group {
+    flex-direction: column;
+    gap: 2.25rem;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .kpi-cta-group > * {
+    width: 100%;
+    max-width: 280px; /* Comfortable max-width on mobile */
+    display: flex;
+    justify-content: center;
+  }
+
+  .kpi-hero-video-wrapper {
+    margin-top: 3rem !important;
+    padding-inline: 0 !important;
+  }
+
+  .kpi-video-placeholder {
+    width: calc(100vw - 40px) !important;
+    max-width: calc(100vw - 40px) !important;
+    height: auto !important;
+    aspect-ratio: 16/9;
+    margin-top: 1rem !important;
+    border-radius: 20px;
+    transform-origin: center center !important;
+  }
+
+  .kpi-icon-slider {
+    margin-top: 4rem !important;
+  }
+}

@@ -1,0 +1,260 @@
+.products-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-color, #030303);
+  padding: 0;
+  overflow: hidden;
+}
+
+.products-title {
+  position: absolute;
+  top: 4rem;
+  right: 4rem;
+  z-index: 10;
+  font-size: 4rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 0;
+  pointer-events: none;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+}
+
+.products-accordion {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100vh;
+}
+
+.product-panel {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+  transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  border-right: 2px solid #000000;
+  cursor: pointer;
+}
+
+.product-panel.last-panel {
+  border-right: none;
+}
+
+.product-panel.expanded {
+  flex: 4;
+}
+
+.product-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s ease;
+}
+
+.product-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(10, 10, 15, 0.7) 50%,
+    rgba(10, 10, 15, 0.95) 100%
+  );
+  transform: translateY(-50%);
+  transition: transform 0.5s ease;
+  pointer-events: none;
+}
+
+.product-panel:hover .product-overlay {
+  transform: translateY(-100%);
+}
+
+.product-panel-title {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 2.5rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  margin: 0;
+  white-space: nowrap;
+  z-index: 5;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  font-weight: 400;
+}
+
+@media (min-width: 481px) and (max-width: 900px) {
+  .products-section {
+    min-height: 720px;
+  }
+
+  .products-accordion {
+    flex-direction: column;
+    height: 720px;
+  }
+
+  .product-panel {
+    border-right: none;
+    border-bottom: 2px solid #000000;
+  }
+
+  .product-panel.last-panel {
+    border-bottom: none;
+  }
+
+  .product-panel-title {
+    writing-mode: horizontal-tb;
+    transform: none;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  .products-title {
+    top: 2rem;
+    right: 2rem;
+    font-size: 2.5rem;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 600px) {
+  .products-section {
+    min-height: 640px;
+  }
+
+  .products-accordion {
+    height: 640px;
+  }
+
+  .products-title {
+    top: 1.25rem;
+    left: 1.25rem;
+    right: auto;
+    font-size: 1.75rem;
+  }
+
+  .product-panel-title {
+    font-size: 1.15rem;
+    bottom: 1rem;
+    left: 1rem;
+  }
+}
+
+/* ─── PHONE LAYOUT (320–480px): Mobile Carousel ─── */
+@media (max-width: 480px) {
+  .products-section {
+    min-height: auto !important;
+    height: auto !important;
+    padding: 3rem 0 4rem 0 !important;
+    background: linear-gradient(0deg, #000000, #000000), #000000 !important;
+    display: block !important;
+  }
+
+  .products-accordion {
+    display: none !important;
+  }
+
+  .products-title {
+    display: none !important;
+  }
+
+  .mobile-products-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .mobile-products-title {
+    font-size: 2rem;
+
+    font-weight: 500;
+    color: #ffffff;
+    margin-bottom: 3rem;
+    text-align: center;
+    letter-spacing: -0.24px;
+  }
+
+  .mobile-products-track {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+    padding: 0 calc(50vw - 101.5px);
+    /* Centers the 203px cards */
+    align-items: center;
+    min-height: 280px;
+  }
+
+  .mobile-products-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-product-card {
+    flex: none;
+    width: 203px;
+    height: 254px;
+    border-radius: 12px;
+    scroll-snap-align: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    transform: scale(0.9);
+    opacity: 0.5;
+    background: linear-gradient(0deg, #e4e1ee, #e4e1ee);
+  }
+
+  .mobile-product-card.active {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .mobile-product-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .mobile-product-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(5, 5, 7, 0.7), rgba(5, 5, 7, 0.1));
+  }
+
+  .mobile-product-name {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    letter-spacing: -0.16px;
+    z-index: 2;
+  }
+}

@@ -1,0 +1,146 @@
+.coming-soon {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0b1326;
+  color: #dae2fd;
+  padding: 2.5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.coming-soon__content {
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.coming-soon__logo-container {
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coming-soon__logo {
+  height: 38px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  display: block;
+}
+
+.coming-soon__headline {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #dae2fd;
+  margin: 0 0 1.25rem;
+}
+
+.coming-soon__description {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1rem, 2.5vw, 1.125rem);
+  line-height: 1.6;
+  color: #a5cbe9;
+  margin: 0 0 2.5rem;
+  max-width: 480px;
+}
+
+.coming-soon__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.coming-soon__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.75rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.coming-soon__btn:focus-visible {
+  outline: 2px solid #89ceff;
+  outline-offset: 3px;
+}
+
+.coming-soon__btn--primary {
+  background: linear-gradient(135deg, #89ceff 0%, #0ea5e9 100%);
+  color: #00344d;
+  border: none;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.25);
+}
+
+.coming-soon__btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+}
+
+.coming-soon__btn--primary:active {
+  transform: translateY(0);
+}
+
+.coming-soon__btn--secondary {
+  background-color: transparent;
+  color: #dae2fd;
+  border: 1px solid rgba(62, 72, 80, 0.4);
+}
+
+.coming-soon__btn--secondary:hover {
+  background-color: #31394d;
+  border-color: rgba(62, 72, 80, 0.8);
+  transform: translateY(-1px);
+}
+
+.coming-soon__btn--secondary:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .coming-soon {
+    padding: 2rem 1.25rem;
+  }
+
+  .coming-soon__actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.875rem;
+  }
+
+  .coming-soon__btn {
+    width: 100%;
+  }
+
+  .coming-soon__logo-container {
+    margin-bottom: 2rem;
+  }
+
+  .coming-soon__description {
+    margin-bottom: 2rem;
+  }
+}

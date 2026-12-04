@@ -1,0 +1,372 @@
+.how-we-work-section {
+  position: relative;
+  min-height: 150vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--bg-color, #030303);
+  padding: 8rem 2rem;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.how-we-work-title {
+  font-size: 3rem;
+  font-weight: 600;
+  margin-bottom: 6rem;
+  margin-top: 0;
+  text-align: center;
+}
+
+/* ─── Timeline container — lines span full height including button ─── */
+.timeline-container {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+/* ─── Steps wrapper — flex col with step gap, no positioning needed ─── */
+.timeline-steps-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+  width: 100%;
+}
+
+/* ─── Background gray line — runs full height of timeline-container ─── */
+.timeline-bg-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+/* ─── Animated purple fill — grows from top on scroll ─── */
+.timeline-fill-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  background: linear-gradient(to bottom, #a855f7, #c084fc);
+  transform: translateX(-50%);
+  box-shadow:
+    0 0 10px #a855f7,
+    0 0 20px rgba(168, 85, 247, 0.4);
+  z-index: 2;
+}
+
+/* ─── Each step row ─── */
+.timeline-item {
+  display: flex;
+  position: relative;
+  width: 100%;
+}
+
+.align-left {
+  justify-content: flex-start;
+}
+
+.align-right {
+  justify-content: flex-end;
+}
+
+/* ─── Node wrapper: centres the dot on the line ─── */
+.timeline-node-wrapper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+/* ─── Dot: ring that animates to purple ─── */
+.timeline-node {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background-color: transparent;
+  transition: all 0.3s ease;
+}
+
+/* ─── Text block ─── */
+.timeline-content {
+  width: 40%;
+  padding: 0 2rem;
+}
+
+.align-left .timeline-content {
+  text-align: right;
+  padding-right: 4rem;
+}
+
+.align-right .timeline-content {
+  text-align: left;
+  padding-left: 4rem;
+}
+
+/* ─── Step titles — white, matching landing page ─── */
+.step-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  color: #ffffff;
+}
+
+.step-description {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ─── Button — sits above lines, masks segment below its centre ─── */
+.section-7-action {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 5;
+  isolation: isolate;
+}
+
+.section-7-action::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  top: 50%;
+  bottom: -2rem;
+  background: var(--bg-color, #030303);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.btn-glow {
+  background-color: rgba(168, 85, 247, 0.8);
+  color: #ffffff;
+  padding: 1rem 3rem;
+  border-radius: 30px;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+  transition: all 0.3s ease;
+}
+
+.btn-glow:hover {
+  background-color: #a855f7;
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.8);
+  transform: scale(1.05);
+}
+
+.btn-glow--active {
+  background-color: #a855f7 !important;
+  box-shadow:
+    0 0 20px rgba(168, 85, 247, 0.9),
+    0 0 50px rgba(168, 85, 247, 0.6),
+    0 0 80px rgba(168, 85, 247, 0.3) !important;
+  transform: scale(1.06) !important;
+  animation: btn-pulse 2s ease-in-out infinite;
+}
+
+@keyframes btn-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px rgba(168, 85, 247, 0.9),
+      0 0 50px rgba(168, 85, 247, 0.6),
+      0 0 80px rgba(168, 85, 247, 0.3);
+  }
+
+  50% {
+    box-shadow:
+      0 0 30px rgba(168, 85, 247, 1),
+      0 0 70px rgba(168, 85, 247, 0.8),
+      0 0 100px rgba(168, 85, 247, 0.4);
+  }
+}
+
+/* ─── Tablet (481–768px): keep alternating layout ─── */
+@media (max-width: 768px) {
+  .how-we-work-section {
+    padding: 5rem 1rem;
+    min-height: auto;
+  }
+
+  .how-we-work-title {
+    font-size: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .timeline-container {
+    max-width: 100%;
+  }
+
+  .timeline-steps-wrapper {
+    gap: 5rem;
+  }
+
+  .timeline-bg-line,
+  .timeline-fill-line {
+    left: 50%;
+  }
+
+  .timeline-node-wrapper {
+    left: 50%;
+  }
+
+  .timeline-item {
+    width: 100%;
+  }
+
+  .align-left {
+    justify-content: flex-start;
+  }
+
+  .align-right {
+    justify-content: flex-end;
+  }
+
+  .timeline-content {
+    width: 42%;
+    padding: 0 1.25rem;
+  }
+
+  .align-left .timeline-content {
+    text-align: right;
+    padding-right: 2.5rem;
+    padding-left: 0;
+  }
+
+  .align-right .timeline-content {
+    text-align: left;
+    padding-left: 2.5rem;
+    padding-right: 0;
+  }
+
+  .step-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-description {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+/* ─── PHONE LAYOUT (320–480px): Alternating layout with normal vertical spacing ─── */
+@media (max-width: 480px) {
+  .how-we-work-section {
+    padding: 6rem 1rem;
+    min-height: auto;
+    align-items: center;
+  }
+
+  .how-we-work-title {
+    font-size: 2.2rem;
+    margin-bottom: 4rem;
+    text-align: center;
+    letter-spacing: -0.02em;
+  }
+
+  .timeline-container {
+    max-width: 100%;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .timeline-steps-wrapper {
+    gap: 16rem;
+    width: 100%;
+  }
+
+  .timeline-bg-line,
+  .timeline-fill-line {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+  }
+
+  .timeline-node-wrapper {
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .timeline-node {
+    width: 14px;
+    height: 14px;
+    border-width: 2px;
+  }
+
+  .timeline-item {
+    width: 100%;
+  }
+
+  /* Restore desktop alignment */
+  .align-left {
+    justify-content: flex-start !important;
+  }
+
+  .align-right {
+    justify-content: flex-end !important;
+  }
+
+  .timeline-content {
+    width: 48%;
+    padding: 0 0.75rem !important;
+  }
+
+  .align-left .timeline-content {
+    text-align: right !important;
+    padding-right: 1.5rem !important;
+    padding-left: 0 !important;
+  }
+
+  .align-right .timeline-content {
+    text-align: left !important;
+    padding-left: 1.5rem !important;
+    padding-right: 0 !important;
+  }
+
+  .step-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .step-description {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #cec3d4;
+  }
+
+  .section-7-action {
+    margin-top: 2rem;
+    transform: scale(0.9);
+    transform-origin: center center;
+  }
+
+  .section-7-action::after {
+    width: 6px;
+    bottom: -3rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-content {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}

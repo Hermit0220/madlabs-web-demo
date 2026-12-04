@@ -1,0 +1,51 @@
+.tax-banner-section {
+  width: 100%;
+  background-color: #10101a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.tax-banner-inner {
+  width: 100%;
+  background-color: #8b5cf6;
+  padding: 6rem 3rem 7rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  box-sizing: border-box;
+}
+
+.tax-title {
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.tax-body {
+  font-size: clamp(1.2vw, 2.5vw, 0.9rem);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 1000px;
+  margin: 0;
+}
+
+@media (max-width: 800px) {
+  .tax-banner-inner {
+    padding: 3.5rem 1.5rem 3rem 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .tax-title {
+    font-size: 1.6rem;
+  }
+
+  .tax-body br {
+    display: none;
+  }
+}

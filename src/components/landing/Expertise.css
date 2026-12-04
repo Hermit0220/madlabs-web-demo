@@ -1,0 +1,363 @@
+.expertise-section {
+  margin-bottom: 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--bg-color, #030303);
+  padding: 6rem 2rem;
+  gap: 3rem;
+  overflow: hidden;
+}
+
+.expertise-title {
+  font-size: 3rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  text-align: center;
+}
+
+.bento-grid {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.bento-row {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+  min-height: 280px;
+}
+
+.bento-card {
+  background-color: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  isolation: isolate;
+  will-change: flex;
+}
+
+.bento-card-content {
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.bento-icon {
+  color: #a855f7;
+  margin-bottom: 1.5rem;
+}
+
+.bento-card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  margin: 0 0 0.5rem 0;
+}
+
+.bento-card-subtitle {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (min-width: 481px) and (max-width: 900px) {
+  .expertise-section {
+    padding: 4.5rem 1.5rem;
+    min-height: auto;
+  }
+
+  .expertise-title {
+    font-size: 2.25rem;
+  }
+
+  .bento-row {
+    flex-direction: column;
+    min-height: auto;
+    gap: 1rem;
+  }
+
+  .bento-card {
+    min-height: auto;
+    flex: none !important;
+    width: 100%;
+  }
+
+  .bento-card-content {
+    padding: 2.25rem 1.5rem;
+  }
+
+  .bento-card-title {
+    white-space: normal;
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .expertise-section {
+    min-height: auto !important;
+    padding: 4rem 0 !important;
+    gap: 2.5rem !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    overflow: hidden !important;
+    width: 100% !important;
+  }
+
+  .expertise-title {
+    font-size: 2rem !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    margin: 0 !important;
+    color: #ffffff !important;
+    padding: 0 1.25rem !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+  }
+
+  /* ── Carousel outer container ── */
+  .bento-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 0 !important;
+    flex-direction: column !important;
+    display: flex !important;
+  }
+
+  /* ── Each bento-row becomes the scroll track ── */
+  .bento-row {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 0.875rem !important;
+    min-height: auto !important;
+    width: 100% !important;
+    padding: 0.5rem 1.25rem !important;
+    overflow-x: scroll !important;
+    overflow-y: visible !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .bento-row::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* ── Individual snap card ── */
+  .bento-card {
+    flex: 0 0 170px !important;
+    width: 170px !important;
+    min-width: 170px !important;
+    height: 200px !important;
+    min-height: 200px !important;
+    border-radius: 20px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+    cursor: default !important;
+    scroll-snap-align: center !important;
+    box-sizing: border-box !important;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease !important;
+  }
+
+  /* Card gradient backgrounds per data-card-index */
+  .bento-card[data-card-index='0'] {
+    background: linear-gradient(145deg, #080f1a 0%, #0b1422 40%, #050810 100%) !important;
+  }
+
+  .bento-card[data-card-index='0']::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: radial-gradient(
+      ellipse at 20% 80%,
+      rgba(59, 130, 246, 0.25) 0%,
+      transparent 65%
+    ) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+
+  .bento-card[data-card-index='1'] {
+    background: linear-gradient(145deg, #110a1a 0%, #160d20 40%, #0d0812 100%) !important;
+  }
+
+  .bento-card[data-card-index='1']::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: radial-gradient(
+      ellipse at 20% 80%,
+      rgba(168, 85, 247, 0.25) 0%,
+      transparent 65%
+    ) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+
+  .bento-card[data-card-index='2'] {
+    background: linear-gradient(145deg, #041418 0%, #05191e 40%, #030d10 100%) !important;
+  }
+
+  .bento-card[data-card-index='2']::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: radial-gradient(
+      ellipse at 20% 80%,
+      rgba(34, 211, 238, 0.22) 0%,
+      transparent 65%
+    ) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+
+  .bento-card[data-card-index='3'] {
+    background: linear-gradient(145deg, #1a0a14 0%, #200d18 40%, #120810 100%) !important;
+  }
+
+  .bento-card[data-card-index='3']::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: radial-gradient(
+      ellipse at 20% 80%,
+      rgba(244, 114, 182, 0.22) 0%,
+      transparent 65%
+    ) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+
+  .bento-card[data-card-index='4'] {
+    background: linear-gradient(145deg, #1a100a 0%, #1f1208 40%, #120c06 100%) !important;
+  }
+
+  .bento-card[data-card-index='4']::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: radial-gradient(
+      ellipse at 20% 80%,
+      rgba(251, 191, 36, 0.2) 0%,
+      transparent 65%
+    ) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+  }
+
+  .bento-card-content {
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    padding: 1.25rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-end !important;
+    text-align: left !important;
+    gap: 0.5rem !important;
+    box-sizing: border-box !important;
+    z-index: 1 !important;
+  }
+
+  .bento-icon {
+    margin-bottom: 0 !important;
+    width: 28px !important;
+    height: 28px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .bento-icon svg {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .bento-card[data-card-index='0'] .bento-icon {
+    color: #60a5fa !important;
+  }
+
+  .bento-card[data-card-index='1'] .bento-icon {
+    color: #c084fc !important;
+  }
+
+  .bento-card[data-card-index='2'] .bento-icon {
+    color: #22d3ee !important;
+  }
+
+  .bento-card[data-card-index='3'] .bento-icon {
+    color: #f472b6 !important;
+  }
+
+  .bento-card[data-card-index='4'] .bento-icon {
+    color: #fbbf24 !important;
+  }
+
+  .bento-card-title {
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    white-space: normal !important;
+    margin: 0 !important;
+    text-align: left !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    width: 100% !important;
+  }
+
+  .bento-card-subtitle {
+    display: none !important;
+  }
+
+  /* ── Dot indicators ── */
+  .bento-carousel-dots {
+    padding-top: 50px;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 0.5rem 1.25rem 0 !important;
+  }
+
+  .bento-carousel-dot {
+    padding-top: 50px;
+    width: 6px !important;
+    height: 6px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: none !important;
+    transition:
+      background 0.3s ease,
+      transform 0.3s ease !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+  }
+
+  .bento-carousel-dot.active {
+    background: rgba(168, 85, 247, 0.9) !important;
+    transform: scale(1.35) !important;
+  }
+}

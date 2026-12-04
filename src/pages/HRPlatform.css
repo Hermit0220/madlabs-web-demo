@@ -1,0 +1,424 @@
+.hr-platform-container {
+  background-color: #020202;
+  color: #fff;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* 1. Hero Section */
+.hr-hero {
+  position: relative;
+  min-height: 120vh;
+  padding-top: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hr-hero-content {
+  margin-top: 100px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  max-width: 900px;
+  padding: 0 2rem;
+}
+
+.hr-pill-badge {
+  color: #e4e1ee;
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  font-size: 1em;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.hr-headline {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+  width: 100%;
+  max-width: 1100px;
+}
+
+.hr-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 8rem;
+  margin-top: 2rem;
+}
+
+.hr-btn-text {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.hr-btn-text:hover {
+  opacity: 1;
+}
+
+.hr-hero-video-wrapper {
+  position: relative;
+  width: 100%;
+  margin-top: 6rem;
+  display: flex;
+  justify-content: center;
+  /* Add perspective for 3D scale effects if needed */
+  perspective: 1000px;
+}
+
+.hr-video-placeholder {
+  margin-top: 200px;
+  width: 990px;
+  height: 600px;
+  max-width: 90vw;
+  background-color: #0d0d15;
+  border-radius: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.5),
+    0 0 100px rgba(168, 85, 247, 0.15);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-origin: center;
+  /* Will be controlled by framer motion in JS later */
+}
+
+.hr-video-play-btn {
+  border-radius: 40px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition:
+    transform 0.3s,
+    background 0.3s;
+}
+
+.hr-video-play-btn:hover {
+  border-radius: 40px;
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.hr-play-triangle {
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 16px solid #fff;
+  margin-left: 5px;
+}
+
+/* 2. Wavy Icon Slider */
+.hr-icon-slider {
+  margin-top: 500px;
+  width: 100%;
+  padding: 4rem 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.hr-icon-track {
+  display: flex;
+  width: max-content;
+  animation: scrollLeft 30s linear infinite;
+}
+
+.hr-icon-group {
+  display: flex;
+  gap: 3rem;
+  padding: 0 1.5rem;
+  align-items: center;
+}
+
+.hr-icon-bubble {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s;
+}
+
+.hr-icon-bubble:hover {
+  transform: scale(1.1) translateY(-10px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Wave offsets */
+.hr-wave-0 {
+  transform: translateY(0px);
+}
+
+.hr-wave-1 {
+  transform: translateY(-20px);
+}
+
+.hr-wave-2 {
+  transform: translateY(-30px);
+}
+
+.hr-wave-3 {
+  transform: translateY(-10px);
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* 4. Product Snapshot (Bento) */
+.hr-snapshot {
+  padding: 8rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hr-section-title {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 4rem;
+  text-align: center;
+}
+
+.hr-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.hr-bento-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  padding: 2.5rem;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: border-color 0.3s;
+}
+
+.hr-bento-card:hover {
+  border-color: rgba(143, 73, 204, 0.2);
+}
+
+.hr-neon-wrapper {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.hr-bento-card:hover .hr-neon-wrapper {
+  opacity: 1;
+}
+
+.hr-bento-card.wide {
+  grid-column: 1 / -1;
+}
+
+.hr-bento-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.hr-bento-content h3 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem 0;
+}
+
+.hr-bento-content p {
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* 5. Workflow */
+.hr-workflow {
+  padding: 8rem 2rem 12rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.hr-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  margin-top: 4rem;
+  position: relative;
+}
+
+.hr-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 24px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  z-index: 0;
+}
+
+.hr-timeline-item {
+  display: flex;
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hr-step-number {
+  width: 50px;
+  height: 50px;
+  background: #0d0d15;
+  border: 2px solid #8f49cc;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(143, 73, 204, 0.3);
+}
+
+.hr-step-content {
+  padding-top: 0.5rem;
+}
+
+.hr-step-content h3 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem 0;
+  color: #fff;
+}
+
+.hr-step-content p {
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .hr-bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hr-timeline::before {
+    left: 20px;
+  }
+
+  .hr-step-number {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hr-hero {
+    min-height: auto;
+    padding-top: 80px;
+    /* Reduced from 150px */
+  }
+
+  .hr-hero-content {
+    margin-top: 70px;
+    /* Reduced from 100px */
+    padding: 0 50px;
+    /* Comfortable mobile padding */
+    width: 100%;
+    box-sizing: border-box;
+    gap: 1.5rem;
+    /* ~24px gap */
+  }
+
+  .hr-pill-badge {
+
+    font-size: 13px;
+    letter-spacing: normal;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .hr-headline {
+    font-size: clamp(30px, 8vw, 40px);
+    /* Mobile responsive font size */
+    line-height: 1.2;
+    padding: 0;
+  }
+
+  .hr-cta-group {
+    flex-direction: column;
+    gap: 2.25rem;
+    /* ~20px gap */
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .hr-cta-group>* {
+    width: 100%;
+    max-width: 280px;
+    /* Comfortable max-width on mobile */
+    display: flex;
+    justify-content: center;
+  }
+
+  .hr-hero-video-wrapper {
+    margin-top: 3rem !important;
+  }
+
+  .hr-video-placeholder {
+    width: calc(100vw - 40px) !important;
+    max-width: calc(100vw - 40px) !important;
+    height: auto !important;
+    aspect-ratio: 16/9;
+    margin-top: 1rem !important;
+    border-radius: 20px;
+    transform-origin: center center !important;
+  }
+
+  .hr-icon-slider {
+    margin-top: 4rem !important;
+  }
+}

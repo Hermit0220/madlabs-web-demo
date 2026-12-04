@@ -1,0 +1,111 @@
+.mad-mobile-video {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mad-mobile-video {
+    display: block;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 24px 16px;
+    box-sizing: border-box;
+    background: transparent; /* Use page background */
+  }
+
+  .mad-mobile-video__surface {
+    position: relative;
+    /* Initial size — JS expands to endW×endH on scroll */
+    width: 195px;
+    height: 110px;
+    margin: 0 auto; /* Centre horizontally */
+    overflow: hidden;
+    border-radius: 16px;
+    background: #050507; /* MAD Labs black */
+    isolation: isolate;
+    /* No CSS transition: scroll progress drives width/height directly */
+  }
+
+  .mad-mobile-video__poster,
+  .mad-mobile-video__preview,
+  .mad-mobile-video__placeholder,
+  .mad-mobile-video__shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .mad-mobile-video__poster,
+  .mad-mobile-video__preview {
+    display: block;
+    object-fit: cover;
+  }
+
+  .mad-mobile-video__placeholder {
+    display: grid;
+    place-items: center;
+    color: #a855f7; /* MAD Labs purple */
+    font: inherit;
+    letter-spacing: 0.15em;
+    background: #050507;
+  }
+
+  .mad-mobile-video__shade {
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.55));
+  }
+
+  .mad-mobile-video__intro {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 12px 20px;
+    border: 1px solid rgba(168, 85, 247, 0.35); /* Purple accent */
+    border-radius: 999px;
+    background: rgba(14, 10, 19, 0.88);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    white-space: nowrap;
+    touch-action: manipulation;
+  }
+
+  .mad-mobile-video__intro:disabled {
+    opacity: 0.75;
+  }
+
+  .mad-mobile-video__preview-toggle {
+    position: absolute;
+    right: 8px;
+    bottom: 4px;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font: inherit;
+    font-size: 12px;
+    touch-action: manipulation;
+  }
+
+  .mad-mobile-video__intro:focus-visible,
+  .mad-mobile-video__preview-toggle:focus-visible {
+    outline: 2px solid #a855f7;
+    outline-offset: -4px;
+  }
+} /* end @media (max-width: 768px) */
+
+@media (prefers-reduced-motion: reduce) {
+  .mad-mobile-video__surface {
+    width: 380px !important;
+    height: 215px !important;
+  }
+}
